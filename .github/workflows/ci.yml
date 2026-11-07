@@ -1,10 +1,8 @@
 name: CI
 
-# Lint + test the plugin. The module's replace directives point at sibling
-# checkouts (goose-plugin-api, mihomo, sing-box) that do not exist on a
-# runner, so they are re-pointed at published refs first. mihomo has no
-# published Go module at a fixed tag, so the plugin is tested against the
-# Alpha branch head — the same source the goose engine pins.
+# Lint + test the plugin. All dependencies resolve from the module proxy:
+# the plugin API at its published tag and mihomo at the upstream Alpha
+# commit the plugin requires.
 
 on:
   push:
@@ -23,12 +21,6 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-
-      - name: Re-point local replace directives at published repos
-        run: |
-          go mod edit \
-            -replace=github.com/goose-network/goose-plugin-api=github.com/goose-network/goose-plugin-api@v0.0.0-20261026123131-fb552d7d52b0 \
-            -replace=github.com/metacubex/mihomo=github.com/metacubex/mihomo@v0.0.0-20260922124647-afe94dafef8c
 
       - name: Resolve modules
         run: go mod tidy

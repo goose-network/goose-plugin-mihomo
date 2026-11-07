@@ -15,8 +15,8 @@ go 1.26.0
 toolchain go1.26.8
 
 require (
-	github.com/goose-network/goose-plugin-api v0.0.0
-	github.com/metacubex/mihomo v0.0.0
+	github.com/goose-network/goose-plugin-api v0.0.1
+	github.com/metacubex/mihomo v0.0.0-20260922124647-afe94dafef8c
 )
 
 require (
@@ -73,7 +73,6 @@ require (
 	github.com/metacubex/jls-tls v0.0.0-20260723084315-67adc0e2f796 // indirect
 	github.com/metacubex/jsonv2 v0.0.0-20260721082349-16b4998c8f89 // indirect
 	github.com/metacubex/kcp-go v0.0.0-20260105040817-550693377604 // indirect
-	github.com/metacubex/mihomo v0.0.0
 	github.com/metacubex/mipstack v0.0.0-20260922000335-dbef50b1df45 // indirect
 	github.com/metacubex/mlkem v0.1.0 // indirect
 	github.com/metacubex/qpack v0.6.0 // indirect
@@ -138,10 +137,3 @@ require (
 	golang.org/x/tools v0.24.0 // indirect
 	google.golang.org/protobuf v1.34.2 // indirect
 )
-
-// Local checkouts: the api module and mihomo live as sibling repos under
-// /home/ubuntu/Downloads/proxy. These replaces make the plugin build against
-// the local sources rather than a (nonexistent) published version.
-replace github.com/goose-network/goose-plugin-api => ../goose-plugin-api
-
-replace github.com/metacubex/mihomo => ../mihomo
