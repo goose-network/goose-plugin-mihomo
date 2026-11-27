@@ -94,8 +94,8 @@ func NewProvider(cfg map[string]any) (pub.Provider, error) {
 // fetchClient builds the HTTP client for subscription downloads. The fetch
 // always rides the engine: when the provider spec's upstream_proxy names an
 // engine route, the engine injects the routed dialer (AsUpstreamDialer) and
-// the fetch dials through it — a specific outbound, a pool, a chain, or the
-// access pool — instead of the engine host's local network, so blocked
+// the fetch dials through it — a specific outbound, a pool, or a chain —
+// instead of the engine host's local network, so blocked
 // subscription URLs can be fetched through a working proxy. Without a named
 // route, the fetch still uses the injected engine stack dialer
 // (AsStackDialer — the system or gvisor stack) rather than a bare
